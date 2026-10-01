@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chill Pill Beverages | Refresh The World</title>
+  
+  <!-- Exact Coca-Cola India Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --coke-red: #f40009;
+      --coke-dark-red: #ba0006;
+      --coke-black: #111111;
+      --coke-gray-bg: #f7f7f7;
+      --coke-border: #e6e6e6;
+      --coke-muted: #5e5e5e;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #ffffff;
+      color: var(--coke-black);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 1. Global Navigation Header */
+    .coke-header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 44px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--coke-border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 42px;
+      width: 42px;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    .brand-wordmark {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--coke-red);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .brand-wordmark span {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #777777;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--coke-black);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--coke-red);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-pill-dark {
+      border: 1.5px solid var(--coke-black);
+      padding: 9px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--coke-black);
+      transition: all 0.2s;
+    }
+    .btn-pill-dark:hover {
+      background: var(--coke-black);
+      color: #ffffff;
+    }
+
+    /* 2. Hero Billboard Carousel Section (Clean, Uncut Artwork - Zero Overlap) */
+    .billboard-carousel-section {
+      padding: 24px 0 20px;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .carousel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Side Peeks */
+    .carousel-peek {
+      width: 70px;
+      height: 520px;
+      border-radius: 28px;
+      opacity: 0.35;
+      flex-shrink: 0;
+      display: none;
+    }
+    @media (min-width: 1200px) {
+      .carousel-peek { display: block; }
+    }
+    .peek-left {
+      margin-right: -40px;
+      background: #ff5500;
+      z-index: 1;
+    }
+    .peek-right {
+      margin-left: -40px;
+      background: #c00007;
+      z-index: 1;
+    }
+
+    /* Main Stadium Billboard Card */
+    .billboard-card {
+      width: 100%;
+      max-width: 1180px;
+      height: 520px;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      display: none;
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+      cursor: pointer;
+    }
+    .billboard-card.active {
+      display: block;
+    }
+
+    .billboard-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Carousel Nav Arrows */
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--coke-border);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+    .carousel-btn:hover {
+      background: #f1f1f1;
+      transform: translateY(-50%) scale(1.05);
+    }
+    .btn-prev { left: 16px; }
+    .btn-next { right: 16px; }
+
+    /* Carousel Indicators */
+    .indicators-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .ind-pill {
+      height: 5px;
+      width: 32px;
+      background: #111111;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .ind-dot {
+      height: 6px;
+      width: 6px;
+      background: #cccccc;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    /* 3. Experiences Section (Exact Coke Studio Bharat Layout) */
+    .experiences-section {
+      padding: 95px 44px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .experiences-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--coke-black);
+      margin-bottom: 50px;
+      letter-spacing: -0.5px;
+      text-align: center;
+    }
+
+    .experiences-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.3fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .exp-content h3 {
+      font-size: clamp(2rem, 3.2vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--coke-black);
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .exp-content p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--coke-muted);
+      margin-bottom: 30px;
+      max-width: 480px;
+    }
+
+    .btn-outline-pill {
+      border: 1.5px solid var(--coke-black);
+      padding: 12px 36px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: var(--coke-black);
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline-pill:hover {
+      background: var(--coke-black);
+      color: #ffffff;
+    }
+
+    .exp-red-card {
+      background: var(--coke-red);
+      border-radius: 28px;
+      padding: 50px 45px;
+      color: #ffffff;
+      min-height: 360px;
+      box-shadow: 0 20px 40px -15px rgba(244, 0, 9, 0.35);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .exp-red-card h4 {
+      font-size: 2.2rem;
+      line-height: 1.1;
+      font-weight: 800;
+      max-width: 320px;
+    }
+
+    .exp-steps-row {
+      display: flex;
+      gap: 14px;
+    }
+    .step-pill {
+      background: #ffffff;
+      color: var(--coke-red);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .exp-qr-box {
+      position: absolute;
+      right: 40px;
+      bottom: 40px;
+      background: rgba(0,0,0,0.22);
+      border: 2px dashed rgba(255,255,255,0.4);
+      border-radius: 16px;
+      padding: 16px 22px;
+      text-align: center;
+    }
+    .exp-qr-box span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    /* 4. Explore Our Brands (Exact Product Showcase with Soft Podiums) */
+    .brands-section {
+      padding: 85px 44px 110px;
+      background: var(--coke-gray-bg);
+      border-top: 1px solid var(--coke-border);
+    }
+
+    .brands-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .brands-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .brands-header h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .brands-header p {
+      color: var(--coke-muted);
+      font-size: 1.05rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid var(--coke-border);
+      background: #ffffff;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--coke-black);
+      color: #ffffff;
+      border-color: var(--coke-black);
+    }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .coke-card {
+      background: #ffffff;
+      border: 1px solid var(--coke-border);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .coke-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.08);
+    }
+
+    .card-top {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .bg-soda { background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%); }
+    .bg-guava { background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%); }
+    .bg-orange { background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%); }
+    .bg-shikanji { background: linear-gradient(180deg, #f7fee7 0%, #ecfccb 100%); }
+    .bg-jeera { background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%); }
+    .bg-lemon { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); }
+
+    /* Clean Floating Product Bottles */
+    .card-product-img {
+      max-height: 220px;
+      max-width: 130px;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 15px rgba(0,0,0,0.15));
+      transition: transform 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .coke-card:hover .card-product-img {
+      transform: scale(1.08) translateY(-4px);
+    }
+
+    .card-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .fssai-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 8px;
+    }
+    .veg-box {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+    }
+    .veg-dot {
+      width: 6px;
+      height: 6px;
+      background: #15803d;
+      border-radius: 50%;
+    }
+
+    .card-body h4 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--coke-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .nutrition-mini-strip {
+      border-top: 1px solid #f0f0f0;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #777777;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      margin-top: auto;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--coke-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 5. Footer */
+    .coke-footer {
+      background: #000000;
+      color: #ffffff;
+      padding: 70px 44px 35px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid #222222;
+    }
+    .footer-col h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+    .footer-col a {
+      display: block;
+      color: #8c8c8c;
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #ffffff; }
+
+    .footer-bottom-row {
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #666666;
+    }
+
+    @media (max-width: 900px) {
+      .coke-header { padding: 0 20px; }
+      .nav-links { display: none; }
+      .carousel-stage { padding: 0 16px; }
+      .billboard-card { height: 460px; }
+      .experiences-grid, .footer-top-grid { grid-template-columns: 1fr; }
+      .footer-bottom-row { flex-direction: column; gap: 15px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="coke-header">
+    <div class="header-left">
+      <a href="#hero" class="brand-link">
+        <img src="assets/logo.png" alt="Chill Pill" class="brand-logo-img" onerror="this.style.display='none'">
+        <div class="brand-wordmark">Chill Pill <span>BEVERAGES</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#experience">Discover <span>›</span></a></li>
+        <li><a href="#brands">Portfolio</a></li>
+        <li><a href="#footer">Shop <span>›</span></a></li>
+      </ul>
+    </div>
+    <div class="header-right">
+      <a href="#footer" class="btn-pill-dark">Wholesale Trade</a>
+    </div>
+  </header>
+
+  <!-- Hero Billboard Carousel Section (Pure Billboard Artwork, Zero Overlapping Text) -->
+  <section id="hero" class="billboard-carousel-section">
+    <div class="carousel-stage">
+      <div class="carousel-peek peek-left"></div>
+
+      <!-- Slide 1: Tangy Orange Billboard (Artwork is 100% Uncut and Unblocked) -->
+      <div class="billboard-card active" id="slide-0" onclick="location.href='#brands'">
+        <img src="assets/banner-orange.png" alt="Chill Pill Tangy Orange" class="billboard-img">
+      </div>
+
+      <!-- Slide 2: Frutu Jeera Billboard (Artwork is 100% Uncut and Unblocked) -->
+      <div class="billboard-card" id="slide-1" onclick="location.href='#brands'">
+        <img src="assets/banner-jeera.png" alt="Frutu Zesty Jeera Soda" class="billboard-img">
+      </div>
+
+      <div class="carousel-peek peek-right"></div>
+
+      <!-- Navigation Arrows -->
+      <button class="carousel-btn btn-prev" onclick="prevSlide()" aria-label="Previous">❮</button>
+      <button class="carousel-btn btn-next" onclick="nextSlide()" aria-label="Next">❯</button>
+    </div>
+
+    <!-- Indicators -->
+    <div class="indicators-wrap">
+      <div class="ind-pill" id="dot-0" onclick="goToSlide(0)"></div>
+      <div class="ind-dot" id="dot-1" onclick="goToSlide(1)"></div>
+    </div>
+  </section>
+
+  <!-- Experiences Section (Exact Coke Studio Bharat Layout) -->
+  <section id="experience" class="experiences-section">
+    <h2 class="experiences-title">Experiences</h2>
+    <div class="experiences-grid">
+      <div class="exp-content">
+        <h3>Chill Pill Beats: Drink. Scan. Unlock Exclusive Vibe.</h3>
+        <p>Grab your favorite Chill Pill bottle, scan the on-pack QR code, and instantly stream curated festival tracks, desi indie beats, and win exclusive merchandise passes.</p>
+        <a href="#brands" class="btn-outline-pill">Explore Now</a>
+      </div>
+
+      <div class="exp-red-card">
+        <h4>Drink, scan, unlock exclusive music.</h4>
+        <div class="exp-steps-row">
+          <div class="step-pill">1. SIP</div>
+          <div class="step-pill">2. SCAN</div>
+          <div class="step-pill">3. BEAT</div>
+        </div>
+        <div class="exp-qr-box">
+          <span style="font-size:2rem; margin-bottom: 4px;">📱</span>
+          <span>SCAN ON PACK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Our Brands (Clean Product Cards with Your Bottles) -->
+  <section id="brands" class="brands-section">
+    <div class="brands-container">
+      <div class="brands-header">
+        <h2>Explore Our Brands</h2>
+        <p>From crisp club sodas to authentic desi flavors, discover the Chill Pill family.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterBrands('all', this)">All Brands</button>
+        <button class="filter-btn" onclick="filterBrands('sparkling', this)">Sparkling & Clear</button>
+        <button class="filter-btn" onclick="filterBrands('fruit', this)">Fruit Beverages</button>
+        <button class="filter-btn" onclick="filterBrands('desi', this)">Desi Coolers</button>
+      </div>
+
+      <div class="brands-grid">
+        <!-- 1. Soda -->
+        <div class="coke-card" data-cat="sparkling">
+          <div class="card-top bg-soda">
+            <img src="assets/soda.png" alt="Chill Club Soda" class="card-product-img" onerror="this.src='assets/soda.jpg.jpeg'">
+          </div>
+          <div class="card-body">
+            <div class="fssai-indicator">
+              <span class="veg-box"><span class="veg-dot"></span></span> 100% VEGETARIAN
+            </div>
+            <h4>Chill Club Soda</h4>
+            <p>Pristine double-filtered sparkling water with sustained high-fizz carbonation.</p>
+            <div class="nutrition-mini-strip">
+              <span>0 Calories</span>
+              <span>Ultra Fizz</span>
+            </div>
+            <a href="#footer" class="card-link">Trade Specs →</a>
+          </div>
+        </div>
+
+        <!-- 2. Guava -->
+        <div class="coke-card" data-cat="fruit">
+          <div class="card-top bg-guava">
+            <img src="assets/guava.png" alt="Chill Guava" class="card-product-img" onerror="this.src='assets/guava.jpg.jpeg'">
+          </div>
+          <div class="card-body">
+            <div class="fssai-indicator">
+              <span class="veg-box"><span class="veg-dot"></span></span> 100% VEGETARIAN
+            </div>
+            <h4>Chill Guava Splash</h4>
+            <p>Luscious pink tropical guava aroma balanced with playful sparkling effervescence.</p>
+            <div class="nutrition-mini-strip">
+              <span>Real Fruit Essence</span>
+              <span>Serve at 4°C</span>
+            </div>
+            <a href="#footer" class="card-link">Trade Specs →</a>
+          </div>
+        </div>
+
+        <!-- 3. Tangy Orange -->
+        <div class="coke-card" data-cat="fruit">
+          <div class="card-top bg-orange">
+            <img src="assets/orange.png" alt="Tangy Orange" class="card-product-img" onerror="this.src='assets/orange.jpg.jpeg'">
+          </div>
+          <div class="card-body">
+            <div class="fssai-indicator">
+              <span class="veg-box"><span class="veg-dot"></span></span> 100% VEGETARIAN
+            </div>
+            <h4>Tangy Orange</h4>
+            <p>A juicy burst of sunshine citrus that awakens instant energy and lifts every gathering.</p>
+            <div class="nutrition-mini-strip">
+              <span>Zesty Peel Oils</span>
+              <span>Party Favorite</span>
+            </div>
+            <a href="#footer" class="card-link">Trade Specs →</a>
+          </div>
+        </div>
+
+        <!-- 4. Desi Shikanji -->
+        <div class="coke-card" data-cat="desi">
+          <div class="card-top bg-shikanji">
+            <img src="assets/shikanji.png" alt="Desi Shikanji" class="card-product-img" onerror="this.src='assets/shikanji.jpg.jpeg'">
+          </div>
+          <div class="card-body">
+            <div class="fssai-indicator">
+              <span class="veg-box"><span class="veg-dot"></span></span> 100% VEGETARIAN
+            </div>
+            <h4>Desi Shikanji</h4>
+            <p>The time-tested Indian thirst slayer with country lemon, roasted cumin, and pink rock salt.</p>
+            <div class="nutrition-mini-strip">
+              <span>Electrolyte Boost</span>
+              <span>Digestive</span>
+            </div>
+            <a href="#footer" class="card-link">Trade Specs →</a>
+          </div>
+        </div>
+
+        <!-- 5. Frutu Jeera -->
+        <div class="coke-card" data-cat="desi">
+          <div class="card-top bg-jeera">
+            <img src="assets/jeera.png" alt="Frutu Zesty Jeera" class="card-product-img" onerror="this.src='assets/jeera.jpg.jpeg'">
+          </div>
+          <div class="card-body">
+            <div class="fssai-indicator">
+              <span class="veg-box"><span class="veg-dot"></span></span> 100% VEGETARIAN
+            </div>
+            <h4>Frutu Zesty Jeera</h4>
+            <p>Traditional spiced cumin digestive drink packed with aromatic herbs and tingling carbonation.</p>
+            <div class="nutrition-mini-strip">
+              <span>Roasted Cumin</span>
+              <span>Post-Meal</span>
+            </div>
+            <a href="#footer" class="card-link">Trade Specs →</a>
+          </div>
+        </div>
+
+        <!-- 6. Lime & Lemon -->
+        <div class="coke-card" data-cat="sparkling">
+          <div class="card-top bg-lemon">
+            <img src="assets/lemon.png" alt="Lime & Lemon" class="card-product-img" onerror="this.src='assets/lemon.jpg.jpeg'">
+          </div>
+          <div class="card-body">
+            <div class="fssai-indicator">
+              <span class="veg-box"><span class="veg-dot"></span></span> 100% VEGETARIAN
+            </div>
+            <h4>Lime & Lemon</h4>
+            <p>Crisp green lime and aromatic lemon notes with maximum bubbling energy and zero aftertaste.</p>
+            <div class="nutrition-mini-strip">
+              <span>Zesty Mode On</span>
+              <span>Double Citrus</span>
+            </div>
+            <a href="#footer" class="card-link">Trade Specs →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="coke-footer">
+    <div class="footer-inner">
+      <div class="footer-top-grid">
+        <div class="footer-col">
+          <div class="brand-wordmark" style="color:#ffffff; margin-bottom: 16px;">
+            Chill Pill <span style="color:#888;">BEVERAGES</span>
+          </div>
+          <p style="color:#888; font-size:0.85rem; line-height:1.6; max-width:280px;">
+            Packaged carbonated beverages crafted with high effervescence, balanced extracts, and pure water standards.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Brands</h5>
+          <a href="#brands">Chill Club Soda</a>
+          <a href="#brands">Chill Guava</a>
+          <a href="#brands">Tangy Orange</a>
+          <a href="#brands">Desi Shikanji</a>
+          <a href="#brands">Frutu Zesty Jeera</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#hero">Our Story</a>
+          <a href="#experience">Experiences</a>
+          <a href="#footer">Dealership Inquiries</a>
+        </div>
+        <div class="footer-col">
+          <h5>Support & Trade</h5>
+          <a href="#footer">Super Stockist Contacts</a>
+          <a href="#footer">FAQ & Compliance</a>
+        </div>
+      </div>
+      <div class="footer-bottom-row">
+        <p>© 2026 Chill Pill Beverages Company. All rights reserved.</p>
+        <p>India | English</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carousel Logic -->
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 2;
+
+    function updateCarousel() {
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.getElementById(`slide-${i}`);
+        const dot = document.getElementById(`dot-${i}`);
+        if (i === currentSlide) {
+          slide.classList.add('active');
+          dot.className = 'ind-pill';
+        } else {
+          slide.classList.remove('active');
+          dot.className = 'ind-dot';
+        }
+      }
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+    }
+
+    setInterval(nextSlide, 5000);
+
+    function filterBrands(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.coke-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-cat') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

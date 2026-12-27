@@ -60,7 +60,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(253, 250, 245, 0.86);
+      background: rgba(253, 250, 245, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
@@ -189,7 +189,7 @@
       box-shadow: 0 12px 26px rgba(27, 67, 50, 0.25);
     }
     .btn-light {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
       border: 1px solid var(--line);
     }
@@ -215,9 +215,10 @@
       position: absolute;
       inset: 0;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.7s ease;
     }
-    .hslide.active { opacity: 1; }
+    .hslide.active { opacity: 1; pointer-events: auto; }
     .hslide video, .hslide img {
       width: 100%; height: 100%;
       object-fit: cover;
@@ -226,7 +227,9 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(20, 12, 9, 0.82) 0%, rgba(20, 12, 9, 0.35) 48%, rgba(20, 12, 9, 0.08) 100%);
+      background:
+        linear-gradient(90deg, rgba(20, 12, 9, 0.86) 0%, rgba(20, 12, 9, 0.42) 52%, rgba(20, 12, 9, 0.08) 100%),
+        linear-gradient(180deg, rgba(20, 12, 9, 0.12) 0%, rgba(20, 12, 9, 0.82) 100%);
       z-index: 2;
       pointer-events: none;
     }
@@ -268,7 +271,7 @@
     .hero-overlay p {
       font-size: 1.02rem;
       line-height: 1.6;
-      color: rgba(255, 248, 240, 0.9);
+      color: rgba(255, 248, 240, 0.92);
       margin-bottom: 28px;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -282,7 +285,7 @@
       gap: 14px;
     }
     .mute-pill {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
       border: none;
       padding: 9px 16px;
@@ -290,6 +293,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
     .dots { display: flex; gap: 7px; }
     .dot {
@@ -324,7 +328,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Interactive Flavor Spotlight */
+    /* Interactive Flavor Spotlight (Color-Morphing) */
     .spotlight-wrap {
       max-width: 1320px;
       margin: 76px auto 0;
@@ -371,7 +375,7 @@
       margin-bottom: 26px;
     }
     .spot-pill {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.8);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -384,7 +388,7 @@
       gap: 10px;
     }
     .sw-btn {
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       border: 2px solid transparent;
       padding: 8px 14px;
       border-radius: 999px;
@@ -475,9 +479,7 @@
       transform-style: preserve-3d;
       transition: transform 0.22s ease, box-shadow 0.3s ease;
     }
-    .f-card:hover {
-      box-shadow: 0 28px 54px rgba(35, 24, 20, 0.11);
-    }
+    .f-card:hover { box-shadow: 0 28px 54px rgba(35, 24, 20, 0.11); }
     .f-img {
       height: 300px;
       padding: 24px;
@@ -785,13 +787,46 @@
     .wa:hover { transform: translateY(-2px); }
 
     @media (max-width: 960px) {
+      body { padding-bottom: 84px; }
       .nav-links, .nav-cta-desktop { display: none; }
       .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+
+      .hero-wrap { padding: 0 16px; margin-top: 14px; }
+      .hero-card {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+        border-radius: 26px;
+        background: #1b120f;
+      }
+      .hero-card .hslide {
+        position: relative;
+        opacity: 1;
+        display: none;
+        aspect-ratio: 16 / 10;
+        width: 100%;
+      }
+      .hero-card .hslide.active { display: block; }
+      .hero-scrim { display: none; }
+
+      .hero-media-bar {
+        position: static;
+        padding: 14px 18px 0;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .hero-overlay {
+        padding: 18px 22px 28px;
+        max-width: 100%;
+      }
+      .hero-overlay h1 { font-size: 2.25rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+
       .spotlight, .trade-grid, .foot-grid { grid-template-columns: 1fr; }
-      .spotlight { padding: 34px 24px; }
-      .hero-overlay { padding: 38px 28px; }
-      .hero-media-bar { bottom: 16px; right: 16px; }
+      .spotlight { padding: 30px 22px; }
       .flavor-grid, .pair-grid, .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .wa { bottom: 16px; right: 16px; padding: 10px 16px; font-size: 0.8rem; }
     }
     @media (max-width: 640px) {
       .flavor-grid, .pair-grid, .stats-inner { grid-template-columns: 1fr; }
@@ -855,6 +890,15 @@
         </div>
         <div class="hero-scrim"></div>
 
+        <div class="hero-media-bar">
+          <button class="mute-pill" id="muteBtn" onclick="toggleMute()">🔇 Unmute TVC</button>
+          <div class="dots">
+            <button class="dot active" onclick="showSlide(0)" aria-label="Video"></button>
+            <button class="dot" onclick="showSlide(1)" aria-label="Orange"></button>
+            <button class="dot" onclick="showSlide(2)" aria-label="Jeera"></button>
+          </div>
+        </div>
+
         <div class="hero-overlay">
           <div class="hero-pill">Vadodara, Gujarat • 100% Veg</div>
           <h1>A New Kind of <em>Refreshing</em> Fizz.</h1>
@@ -862,15 +906,6 @@
           <div class="hero-actions">
             <a href="#flavors" class="btn btn-dark">Explore Flavors</a>
             <a href="#trade" class="btn btn-light">Wholesale Rates</a>
-          </div>
-        </div>
-
-        <div class="hero-media-bar">
-          <button class="mute-pill" id="muteBtn" onclick="toggleMute()">🔇 Unmute TVC</button>
-          <div class="dots">
-            <button class="dot active" onclick="showSlide(0)" aria-label="Video"></button>
-            <button class="dot" onclick="showSlide(1)" aria-label="Orange"></button>
-            <button class="dot" onclick="showSlide(2)" aria-label="Jeera"></button>
           </div>
         </div>
       </div>
@@ -1262,9 +1297,7 @@
         const y = (e.clientY - r.top) / r.height - 0.5;
         card.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`;
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     });
 
     // Modal

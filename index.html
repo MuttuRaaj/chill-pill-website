@@ -10,20 +10,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #fdfaf5;
       --bg-warm: #f6efe4;
-      --ink: #2b211d;
-      --ink-muted: #6c5d56;
+      --ink: #231814;
+      --ink-muted: #695952;
       --brand: #c9262e;
-      --forest: #1f4d3a;
-      --line: rgba(43, 33, 29, 0.09);
+      --forest: #1b4332;
+      --line: rgba(35, 24, 20, 0.08);
       --serif: 'Fraunces', Georgia, serif;
       --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --hero-tint: #f4ebe0;
+      --spot-bg: #dff1fb;
+      --spot-accent: #0b5d8a;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
@@ -38,39 +39,36 @@
     /* Scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Announcement bar */
+    /* Top bar */
     .announce {
       background: var(--forest);
       color: #f4efe6;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
       text-align: center;
-      padding: 10px 20px;
+      padding: 9px 18px;
     }
 
-    /* Header */
+    /* Sticky glass header */
     .header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(253, 250, 245, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(253, 250, 245, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 13px 28px;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -81,26 +79,24 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink);
     }
     .logo img {
-      width: 40px;
-      height: 40px;
+      width: 42px; height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
-    .logo:hover img { transform: rotate(-8deg) scale(1.06); }
+    .logo:hover img { transform: rotate(-10deg) scale(1.08); }
     .logo-text {
       font-family: var(--serif);
-      font-size: 1.48rem;
-      font-weight: 800;
+      font-size: 1.52rem;
+      font-weight: 900;
       color: var(--brand);
-      letter-spacing: -0.4px;
+      letter-spacing: -0.5px;
     }
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 30px;
       list-style: none;
     }
     .nav-links a {
@@ -110,7 +106,6 @@
       font-weight: 600;
       position: relative;
       padding: 4px 0;
-      transition: color 0.2s;
     }
     .nav-links a::after {
       content: '';
@@ -120,10 +115,9 @@
       background: var(--forest);
       transition: width 0.25s ease;
     }
-    .nav-links a:hover { color: var(--forest); }
     .nav-links a:hover::after { width: 100%; }
 
-    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     .hamburger {
       display: none;
       background: #fff;
@@ -134,11 +128,11 @@
       cursor: pointer;
     }
 
-    /* Mobile drawer */
+    /* Drawer */
     .drawer {
       position: fixed;
       inset: 0;
-      background: rgba(43, 33, 29, 0.45);
+      background: rgba(35, 24, 20, 0.45);
       backdrop-filter: blur(4px);
       z-index: 1500;
       display: none;
@@ -153,7 +147,6 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
-      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.14);
     }
     .drawer-close {
       align-self: flex-end;
@@ -191,172 +184,238 @@
     }
     .btn-dark { background: var(--forest); color: #fff; }
     .btn-dark:hover {
-      background: #16392b;
+      background: #123023;
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(31, 77, 58, 0.22);
+      box-shadow: 0 12px 26px rgba(27, 67, 50, 0.25);
     }
     .btn-light {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--ink);
       border: 1px solid var(--line);
     }
     .btn-light:hover { background: #fff; transform: translateY(-2px); }
 
-    /* Hero with dynamic tint */
+    /* Hero */
     .hero-wrap {
-      max-width: 1280px;
-      margin: 22px auto 0;
+      max-width: 1320px;
+      margin: 20px auto 0;
       padding: 0 28px;
     }
-    .hero-box {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      background: var(--hero-tint);
-      border-radius: 34px;
+    .hero-card {
+      position: relative;
+      border-radius: 36px;
       overflow: hidden;
       min-height: 540px;
-      transition: background 0.7s ease;
-      box-shadow: 0 24px 60px rgba(43, 33, 29, 0.06);
-    }
-    .hero-left {
-      padding: 58px 54px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--forest);
-      margin-bottom: 18px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--brand);
-    }
-    .hero-left h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.5rem, 4.3vw, 3.85rem);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.9px;
-      margin-bottom: 18px;
-    }
-    .hero-left h1 em {
-      font-style: italic;
-      color: var(--brand);
-      font-weight: 600;
-    }
-    .hero-left p {
-      font-size: 1.02rem;
-      line-height: 1.65;
-      color: var(--ink-muted);
-      margin-bottom: 28px;
-      max-width: 430px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-
-    /* Hero flavor swatches */
-    .swatch-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-    .swatch {
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-    .swatch:hover, .swatch.active { transform: scale(1.22); }
-
-    .hero-right {
-      position: relative;
       background: #141414;
-      min-height: 360px;
+      box-shadow: 0 28px 70px rgba(35, 24, 20, 0.14);
+      display: flex;
+      align-items: flex-end;
     }
     .hslide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.65s ease;
+      transition: opacity 0.7s ease;
     }
-    .hslide.active { opacity: 1; pointer-events: auto; }
+    .hslide.active { opacity: 1; }
     .hslide video, .hslide img {
       width: 100%; height: 100%;
       object-fit: cover;
       display: block;
     }
-    .media-bar {
+    .hero-scrim {
       position: absolute;
-      bottom: 18px; left: 18px; right: 18px;
-      display: flex;
-      justify-content: space-between;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(20, 12, 9, 0.82) 0%, rgba(20, 12, 9, 0.35) 48%, rgba(20, 12, 9, 0.08) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 3;
+      padding: 58px 56px;
+      max-width: 600px;
+      color: #fff;
+    }
+    .hero-pill {
+      display: inline-flex;
       align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-overlay h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.3rem);
+      line-height: 1.02;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .hero-overlay h1 em {
+      font-style: italic;
+      color: #ffd166;
+      font-weight: 600;
+    }
+    .hero-overlay p {
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: rgba(255, 248, 240, 0.9);
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-media-bar {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
       z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
     .mute-pill {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
       border: none;
-      padding: 8px 15px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(8px);
     }
     .dots { display: flex; gap: 7px; }
     .dot {
-      width: 8px; height: 8px;
+      width: 9px; height: 9px;
       border-radius: 999px;
       border: none;
       background: rgba(255, 255, 255, 0.45);
       cursor: pointer;
       transition: all 0.25s;
     }
-    .dot.active { width: 24px; background: #fff; }
+    .dot.active { width: 26px; background: #fff; }
 
-    /* Soft marquee strip */
+    /* Marquee */
     .marquee {
-      margin-top: 34px;
-      padding: 15px 0;
-      background: var(--bg-warm);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      margin-top: 30px;
+      padding: 16px 0;
+      background: var(--forest);
+      color: #fdfaf5;
       overflow: hidden;
       white-space: nowrap;
     }
     .marquee-track {
       display: inline-flex;
-      gap: 34px;
-      animation: marq 28s linear infinite;
+      gap: 36px;
+      animation: marq 26s linear infinite;
       font-family: var(--serif);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 600;
-      color: var(--forest);
     }
     @keyframes marq {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
+    /* Interactive Flavor Spotlight */
+    .spotlight-wrap {
+      max-width: 1320px;
+      margin: 76px auto 0;
+      padding: 0 28px;
+    }
+    .spotlight {
+      background: var(--spot-bg);
+      border-radius: 36px;
+      padding: 52px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+      transition: background 0.6s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .spot-label {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--spot-accent);
+      margin-bottom: 12px;
+    }
+    .spotlight h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 3.8vw, 3.3rem);
+      line-height: 1.06;
+      margin-bottom: 14px;
+    }
+    .spotlight p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 480px;
+      margin-bottom: 22px;
+    }
+    .spot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .spot-pill {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .spot-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .sw-btn {
+      background: rgba(255, 255, 255, 0.75);
+      border: 2px solid transparent;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sw-btn.active, .sw-btn:hover {
+      background: #fff;
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .spot-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+    .spot-visual img {
+      max-height: 360px;
+      width: auto;
+      border-radius: 22px;
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.2);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .spot-visual img:hover { transform: scale(1.04) rotate(-2deg); }
+
     /* Section */
     .section {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 88px 28px;
     }
@@ -399,11 +458,12 @@
       border-color: var(--forest);
     }
 
-    /* Flavor grid */
+    /* 3D Tilt Flavor grid */
     .flavor-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 28px;
+      perspective: 1200px;
     }
     .f-card {
       background: #fff;
@@ -412,11 +472,11 @@
       border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.3s ease;
     }
     .f-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 26px 50px rgba(43, 33, 29, 0.09);
+      box-shadow: 0 28px 54px rgba(35, 24, 20, 0.11);
     }
     .f-img {
       height: 300px;
@@ -430,11 +490,13 @@
     .f-badge {
       position: absolute;
       top: 16px; left: 16px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
       color: var(--ink);
       z-index: 2;
     }
@@ -445,23 +507,16 @@
       object-fit: cover;
       border-radius: 18px;
       box-shadow: 0 18px 30px rgba(0, 0, 0, 0.16);
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      animation: softBob 5s ease-in-out infinite alternate;
+      transition: transform 0.4s ease;
     }
-    .f-card:nth-child(2n) .f-img img { animation-delay: 1.2s; }
-    .f-card:nth-child(3n) .f-img img { animation-delay: 2.1s; }
-    @keyframes softBob {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-6px); }
-    }
-    .f-card:hover .f-img img { transform: scale(1.06) translateY(-4px) !important; }
+    .f-card:hover .f-img img { transform: translateZ(20px) scale(1.05); }
 
-    .p-soda { background: radial-gradient(circle at 50% 35%, #f5fbff, #dff1fb); }
-    .p-guava { background: radial-gradient(circle at 50% 35%, #fff5f8, #fadbe7); }
-    .p-orange { background: radial-gradient(circle at 50% 35%, #fff9f2, #fae5cd); }
-    .p-shikanji { background: radial-gradient(circle at 50% 35%, #f7fbf2, #e2efd2); }
-    .p-jeera { background: radial-gradient(circle at 50% 35%, #fefaf0, #f5e5bd); }
-    .p-lemon { background: radial-gradient(circle at 50% 35%, #f4fcf5, #daf0dd); }
+    .p-soda { background: radial-gradient(circle at 50% 35%, #f5fbff, #d9eefb); }
+    .p-guava { background: radial-gradient(circle at 50% 35%, #fff5f8, #f8d4e3); }
+    .p-orange { background: radial-gradient(circle at 50% 35%, #fff9f2, #f8dfc1); }
+    .p-shikanji { background: radial-gradient(circle at 50% 35%, #f7fbf2, #dceccb); }
+    .p-jeera { background: radial-gradient(circle at 50% 35%, #fefaf0, #f3e0b2); }
+    .p-lemon { background: radial-gradient(circle at 50% 35%, #f4fcf5, #d5edd8); }
 
     .f-body {
       padding: 24px 26px 26px;
@@ -523,15 +578,34 @@
     }
     .f-link:hover { color: var(--brand); }
 
-    /* Wave divider */
-    .wave { display: block; width: 100%; height: 48px; }
-
-    /* Pairings band */
-    .pair-band {
+    /* Stats strip */
+    .stats-strip {
       background: var(--bg-warm);
-      padding: 78px 28px 88px;
+      padding: 64px 28px;
     }
-    .pair-inner { max-width: 1280px; margin: 0 auto; }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 3.5vw, 3rem);
+      color: var(--forest);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat span {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Pairings */
     .pair-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -539,7 +613,7 @@
     }
     .pair-card {
       background: #fff;
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 24px;
       display: flex;
       gap: 18px;
@@ -548,8 +622,8 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .pair-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 34px rgba(43, 33, 29, 0.07);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 38px rgba(35, 24, 20, 0.08);
     }
     .pair-card img {
       width: 68px; height: 96px;
@@ -569,8 +643,14 @@
     .pair-card h4 { font-family: var(--serif); font-size: 1.22rem; margin-bottom: 6px; }
     .pair-card p { font-size: 0.85rem; line-height: 1.5; color: var(--ink-muted); }
 
-    /* Trade section */
+    /* Trade */
+    .trade-band {
+      background: var(--bg-warm);
+      padding: 88px 28px;
+    }
     .trade-grid {
+      max-width: 1200px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 54px;
@@ -596,14 +676,14 @@
       border-radius: 28px;
       padding: 36px;
       border: 1px solid var(--line);
-      box-shadow: 0 24px 52px rgba(43, 33, 29, 0.06);
+      box-shadow: 0 24px 52px rgba(35, 24, 20, 0.07);
     }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field label { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); }
     .field input, .field select {
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(43, 33, 29, 0.16);
+      border: 1px solid rgba(35, 24, 20, 0.16);
       font-family: inherit;
       font-size: 0.94rem;
       background: var(--bg);
@@ -617,7 +697,7 @@
       padding: 62px 28px 30px;
     }
     .foot-grid {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
@@ -636,7 +716,7 @@
     }
     .foot-grid a:hover { opacity: 1; }
     .foot-bottom {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 22px auto 0;
       display: flex;
       justify-content: space-between;
@@ -648,7 +728,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(43, 33, 29, 0.52);
+      background: rgba(35, 24, 20, 0.52);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -707,12 +787,14 @@
     @media (max-width: 960px) {
       .nav-links, .nav-cta-desktop { display: none; }
       .hamburger { display: inline-flex; align-items: center; justify-content: center; }
-      .hero-box, .trade-grid, .foot-grid { grid-template-columns: 1fr; }
-      .hero-left { padding: 40px 28px; }
-      .flavor-grid, .pair-grid { grid-template-columns: repeat(2, 1fr); }
+      .spotlight, .trade-grid, .foot-grid { grid-template-columns: 1fr; }
+      .spotlight { padding: 34px 24px; }
+      .hero-overlay { padding: 38px 28px; }
+      .hero-media-bar { bottom: 16px; right: 16px; }
+      .flavor-grid, .pair-grid, .stats-inner { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .flavor-grid, .pair-grid { grid-template-columns: 1fr; }
+      .flavor-grid, .pair-grid, .stats-inner { grid-template-columns: 1fr; }
       .foot-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
@@ -722,7 +804,7 @@
   <a class="wa" href="https://api.whatsapp.com/send?phone=918850792514&text=Hi%20Chill%20Pill%20team,%20I%20am%20interested%20in%20distribution." target="_blank">💬 WhatsApp Trade</a>
 
   <div class="announce">
-    Pop. Fizz. Chill. • FSSAI Lic. No. 10726024000020 • Care: +91 8850792514
+    POP. FIZZ. CHILL. • FSSAI LIC. NO. 10726024000020 • CARE: +91 8850792514
   </div>
 
   <header class="header">
@@ -732,6 +814,7 @@
         <span class="logo-text">Chill Pill</span>
       </a>
       <ul class="nav-links">
+        <li><a href="#spotlight">Spotlight</a></li>
         <li><a href="#flavors">Flavors</a></li>
         <li><a href="#pairings">Pairings</a></li>
         <li><a href="#trade">Dealership</a></li>
@@ -747,6 +830,7 @@
   <div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') this.classList.remove('open')">
     <div class="drawer-panel">
       <button class="drawer-close" onclick="document.getElementById('drawer').classList.remove('open')">✕</button>
+      <a href="#spotlight" onclick="document.getElementById('drawer').classList.remove('open')">Spotlight</a>
       <a href="#flavors" onclick="document.getElementById('drawer').classList.remove('open')">Flavors</a>
       <a href="#pairings" onclick="document.getElementById('drawer').classList.remove('open')">Pairings</a>
       <a href="#trade" onclick="document.getElementById('drawer').classList.remove('open')">Dealership</a>
@@ -755,77 +839,94 @@
   </div>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Full-Bleed Rounded Hero Stage -->
     <section class="hero-wrap">
-      <div class="hero-box" id="heroBox">
-        <div class="hero-left">
-          <div class="eyebrow">Vadodara, Gujarat • 100% Vegetarian</div>
+      <div class="hero-card">
+        <div class="hslide active" id="hs-0">
+          <video id="tvc" autoplay muted loop playsinline preload="auto" poster="assets/banner-orange.png">
+            <source src="assets/campaign-ad.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="hslide" id="hs-1">
+          <img src="assets/banner-orange.png" alt="Tangy Orange">
+        </div>
+        <div class="hslide" id="hs-2">
+          <img src="assets/banner-jeera.png" alt="Frutu Zesty Jeera">
+        </div>
+        <div class="hero-scrim"></div>
+
+        <div class="hero-overlay">
+          <div class="hero-pill">Vadodara, Gujarat • 100% Veg</div>
           <h1>A New Kind of <em>Refreshing</em> Fizz.</h1>
-          <p>
-            Crisp Club Soda, spiced Chilli Guava, roasted Frutu Jeera, and street-style Shikanji—crafted for clean carbonation and bold Indian taste.
-          </p>
+          <p>Crisp Club Soda, spicy Chilli Guava, roasted Frutu Jeera, and street-style Shikanji—crafted for bold Indian taste.</p>
           <div class="hero-actions">
             <a href="#flavors" class="btn btn-dark">Explore Flavors</a>
             <a href="#trade" class="btn btn-light">Wholesale Rates</a>
           </div>
-          <div class="swatch-row">
-            <span>Preview mood:</span>
-            <button class="swatch active" style="background:#f4ebe0" onclick="showSlide(0)" title="TVC Film"></button>
-            <button class="swatch" style="background:#fbd9b4" onclick="showSlide(1)" title="Tangy Orange"></button>
-            <button class="swatch" style="background:#f2dfb0" onclick="showSlide(2)" title="Frutu Jeera"></button>
-          </div>
         </div>
 
-        <div class="hero-right">
-          <div class="hslide active" id="hs-0">
-            <video id="tvc" autoplay muted loop playsinline preload="auto" poster="assets/banner-orange.png">
-              <source src="assets/campaign-ad.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="hslide" id="hs-1">
-            <img src="assets/banner-orange.png" alt="Tangy Orange">
-          </div>
-          <div class="hslide" id="hs-2">
-            <img src="assets/banner-jeera.png" alt="Frutu Zesty Jeera">
-          </div>
-
-          <div class="media-bar">
-            <button class="mute-pill" id="muteBtn" onclick="toggleMute()">🔇 Unmute</button>
-            <div class="dots">
-              <button class="dot active" onclick="showSlide(0)" aria-label="Video"></button>
-              <button class="dot" onclick="showSlide(1)" aria-label="Orange"></button>
-              <button class="dot" onclick="showSlide(2)" aria-label="Jeera"></button>
-            </div>
+        <div class="hero-media-bar">
+          <button class="mute-pill" id="muteBtn" onclick="toggleMute()">🔇 Unmute TVC</button>
+          <div class="dots">
+            <button class="dot active" onclick="showSlide(0)" aria-label="Video"></button>
+            <button class="dot" onclick="showSlide(1)" aria-label="Orange"></button>
+            <button class="dot" onclick="showSlide(2)" aria-label="Jeera"></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Gentle marquee -->
+    <!-- Marquee -->
     <div class="marquee">
       <div class="marquee-track">
-        <span>Chill Club Soda</span><span>•</span>
-        <span>Chilli Guava</span><span>•</span>
-        <span>Tangy Orange</span><span>•</span>
-        <span>Shikanji Lime & Salty</span><span>•</span>
-        <span>Frutu Zesty Jeera</span><span>•</span>
-        <span>Lime & Lemon</span><span>•</span>
-        <span>160 ml & 300 ml PET</span><span>•</span>
-        <span>FSSAI 10726024000020</span><span>•</span>
-        <span>Chill Club Soda</span><span>•</span>
-        <span>Chilli Guava</span><span>•</span>
-        <span>Tangy Orange</span><span>•</span>
-        <span>Shikanji Lime & Salty</span><span>•</span>
-        <span>Frutu Zesty Jeera</span><span>•</span>
-        <span>Lime & Lemon</span><span>•</span>
+        <span>Chill Club Soda</span><span>✦</span>
+        <span>Chilli Guava</span><span>✦</span>
+        <span>Tangy Orange</span><span>✦</span>
+        <span>Shikanji Lime & Salty</span><span>✦</span>
+        <span>Frutu Zesty Jeera</span><span>✦</span>
+        <span>Lime & Lemon</span><span>✦</span>
+        <span>160 ml & 300 ml PET</span><span>✦</span>
+        <span>Chill Club Soda</span><span>✦</span>
+        <span>Chilli Guava</span><span>✦</span>
+        <span>Tangy Orange</span><span>✦</span>
+        <span>Shikanji Lime & Salty</span><span>✦</span>
+        <span>Frutu Zesty Jeera</span><span>✦</span>
+        <span>Lime & Lemon</span><span>✦</span>
       </div>
     </div>
 
-    <!-- Flavors -->
+    <!-- Interactive Flavor Spotlight (Color-Morphing) -->
+    <section id="spotlight" class="spotlight-wrap reveal">
+      <div class="spotlight" id="spotlightBox">
+        <div>
+          <span class="spot-label" id="spotLabel">Zero Sugar Classic</span>
+          <h2 id="spotTitle">Chill Club Soda</h2>
+          <p id="spotDesc">Purified water with crisp carbonation, zero sugar, and zero fat—engineered to stay sparkling from first pop to last pour.</p>
+          <div class="spot-pills">
+            <span class="spot-pill" id="spotCal">0 kcal / 100ml</span>
+            <span class="spot-pill" id="spotPack">300 ML PET</span>
+            <span class="spot-pill">6 Months Shelf Life</span>
+          </div>
+          <div class="spot-switch">
+            <button class="sw-btn active" onclick="setSpot('soda', this)">Club Soda</button>
+            <button class="sw-btn" onclick="setSpot('guava', this)">Chilli Guava</button>
+            <button class="sw-btn" onclick="setSpot('orange', this)">Tangy Orange</button>
+            <button class="sw-btn" onclick="setSpot('shikanji', this)">Shikanji</button>
+            <button class="sw-btn" onclick="setSpot('jeera', this)">Frutu Jeera</button>
+            <button class="sw-btn" onclick="setSpot('lemon', this)">Lime & Lemon</button>
+          </div>
+        </div>
+        <div class="spot-visual">
+          <img id="spotImg" src="assets/soda.jpg.jpeg" alt="Featured Bottle">
+        </div>
+      </div>
+    </section>
+
+    <!-- Flavors Grid -->
     <section id="flavors" class="section reveal">
       <div class="sec-head">
         <h2>Meet The Lineup</h2>
-        <p>Filter by style and tap any bottle to view its real label ingredients, nutrition values, and pack details.</p>
+        <p>Filter by style and tap any bottle to inspect its real label ingredients, nutrition values, and pack details.</p>
       </div>
 
       <div class="tabs">
@@ -836,7 +937,7 @@
       </div>
 
       <div class="flavor-grid">
-        <article class="f-card" data-cat="sparkling">
+        <article class="f-card tilt-card" data-cat="sparkling">
           <div class="f-img p-soda">
             <span class="f-badge">Zero Sugar</span>
             <img src="assets/soda.jpg.jpeg" alt="Chill Club Soda">
@@ -852,7 +953,7 @@
           </div>
         </article>
 
-        <article class="f-card" data-cat="fruit">
+        <article class="f-card tilt-card" data-cat="fruit">
           <div class="f-img p-guava">
             <span class="f-badge">Bestseller</span>
             <img src="assets/guava.jpg.jpeg" alt="Chilli Guava">
@@ -868,7 +969,7 @@
           </div>
         </article>
 
-        <article class="f-card" data-cat="fruit">
+        <article class="f-card tilt-card" data-cat="fruit">
           <div class="f-img p-orange">
             <span class="f-badge">Party Pick</span>
             <img src="assets/orange.jpg.jpeg" alt="Tangy Orange">
@@ -884,7 +985,7 @@
           </div>
         </article>
 
-        <article class="f-card" data-cat="desi">
+        <article class="f-card tilt-card" data-cat="desi">
           <div class="f-img p-shikanji">
             <span class="f-badge">Street Classic</span>
             <img src="assets/shikanji.jpg.jpeg" alt="Shikanji Lime & Salty">
@@ -900,7 +1001,7 @@
           </div>
         </article>
 
-        <article class="f-card" data-cat="desi">
+        <article class="f-card tilt-card" data-cat="desi">
           <div class="f-img p-jeera">
             <span class="f-badge">Post-Meal</span>
             <img src="assets/jeera.jpg.jpeg" alt="Frutu Zesty Jeera Soda">
@@ -916,7 +1017,7 @@
           </div>
         </article>
 
-        <article class="f-card" data-cat="sparkling">
+        <article class="f-card tilt-card" data-cat="sparkling">
           <div class="f-img p-lemon">
             <span class="f-badge">Zest Mode</span>
             <img src="assets/lemon.png.jpeg" alt="Lime & Lemon">
@@ -934,55 +1035,56 @@
       </div>
     </section>
 
-    <!-- Organic Wave -->
-    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
-      <path d="M0,30 C360,70 1080,-10 1440,30 L1440,60 L0,60 Z" fill="#f6efe4"></path>
-    </svg>
+    <!-- Stats Strip -->
+    <div class="stats-strip reveal">
+      <div class="stats-inner">
+        <div class="stat"><strong>6</strong><span>Signature Flavors</span></div>
+        <div class="stat"><strong>4°C</strong><span>Ideal Serve Temp</span></div>
+        <div class="stat"><strong>6 Mo</strong><span>Best Before Shelf Life</span></div>
+        <div class="stat"><strong>100%</strong><span>FSSAI Veg Certified</span></div>
+      </div>
+    </div>
 
     <!-- Pairings -->
-    <section id="pairings" class="pair-band">
-      <div class="pair-inner reveal">
-        <div class="sec-head">
-          <h2>Best Ways to Pour</h2>
-          <p>Simple 2-minute serves built around our everyday lineup.</p>
+    <section id="pairings" class="section reveal">
+      <div class="sec-head">
+        <h2>Best Ways to Pour</h2>
+        <p>Simple 2-minute serves built around our everyday lineup.</p>
+      </div>
+      <div class="pair-grid">
+        <div class="pair-card">
+          <img src="assets/jeera.jpg.jpeg" alt="Frutu Jeera">
+          <div>
+            <small>With Biryani</small>
+            <h4>Spiced Jeera Punch</h4>
+            <p>Pour chilled Frutu Jeera over crushed ice with fresh mint and lime.</p>
+          </div>
         </div>
-        <div class="pair-grid">
-          <div class="pair-card">
-            <img src="assets/jeera.jpg.jpeg" alt="Frutu Jeera">
-            <div>
-              <small>With Biryani</small>
-              <h4>Spiced Jeera Punch</h4>
-              <p>Pour chilled Frutu Jeera over crushed ice with fresh mint and lime.</p>
-            </div>
+        <div class="pair-card">
+          <img src="assets/guava.jpg.jpeg" alt="Chilli Guava">
+          <div>
+            <small>Party Serve</small>
+            <h4>Chilli Guava Rim</h4>
+            <p>Serve in a glass rimmed with rock salt and red chilli powder over ice.</p>
           </div>
-          <div class="pair-card">
-            <img src="assets/guava.jpg.jpeg" alt="Chilli Guava">
-            <div>
-              <small>Party Serve</small>
-              <h4>Chilli Guava Rim</h4>
-              <p>Serve in a glass rimmed with rock salt and red chilli powder over ice.</p>
-            </div>
-          </div>
-          <div class="pair-card">
-            <img src="assets/shikanji.jpg.jpeg" alt="Shikanji">
-            <div>
-              <small>Summer Chaat</small>
-              <h4>Shikanji Spritzer</h4>
-              <p>Top half Shikanji Lime & Salty with Chill Club Soda and ginger.</p>
-            </div>
+        </div>
+        <div class="pair-card">
+          <img src="assets/shikanji.jpg.jpeg" alt="Shikanji">
+          <div>
+            <small>Summer Chaat</small>
+            <h4>Shikanji Spritzer</h4>
+            <p>Top half Shikanji Lime & Salty with Chill Club Soda and ginger.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Dealership -->
-    <section id="trade" class="section reveal">
+    <!-- Trade -->
+    <section id="trade" class="trade-band reveal">
       <div class="trade-grid">
         <div>
           <h2>Stock Chill Pill in Your City.</h2>
-          <p>
-            Partner with Chill Pill Foods & Beverages for distribution, retail stock, or event orders. Send your details to receive wholesale pricing directly on WhatsApp.
-          </p>
+          <p>Partner with Chill Pill Foods & Beverages for distribution, retail stock, or event orders. Send your details to receive wholesale pricing directly on WhatsApp.</p>
           <ul class="trade-points">
             <li>• Direct dispatch from Vadodara, Gujarat</li>
             <li>• Fast-moving 160 ml & 300 ml PET bottles</li>
@@ -1039,6 +1141,7 @@
       </div>
       <div>
         <h4>Company</h4>
+        <a href="#spotlight">Spotlight</a>
         <a href="#pairings">Pairings</a>
         <a href="#trade">Dealership</a>
         <a href="tel:+918850792514">+91 8850792514</a>
@@ -1065,16 +1168,13 @@
   </div>
 
   <script>
-    const tints = ['#f4ebe0', '#fce6cc', '#f6ebd0'];
+    // Hero Carousel
     let idx = 0;
-
     function showSlide(n) {
       idx = n;
-      document.documentElement.style.setProperty('--hero-tint', tints[idx]);
       for (let i = 0; i < 3; i++) {
         document.getElementById(`hs-${i}`).classList.toggle('active', i === idx);
         document.querySelectorAll('.dot')[i].classList.toggle('active', i === idx);
-        document.querySelectorAll('.swatch')[i].classList.toggle('active', i === idx);
       }
       if (idx === 0) document.getElementById('tvc')?.play().catch(() => {});
     }
@@ -1085,9 +1185,66 @@
       const b = document.getElementById('muteBtn');
       if (!v) return;
       v.muted = !v.muted;
-      b.textContent = v.muted ? '🔇 Unmute' : '🔊 Mute';
+      b.textContent = v.muted ? '🔇 Unmute TVC' : '🔊 Mute TVC';
     }
 
+    // Color-Morphing Spotlight Data
+    const spots = {
+      soda: {
+        bg: '#dff1fb', accent: '#0b5d8a', label: 'Zero Sugar Classic',
+        title: 'Chill Club Soda',
+        desc: 'Purified water with crisp carbonation, zero sugar, and zero fat—engineered to stay sparkling from first pop to last pour.',
+        cal: '0 kcal / 100ml', pack: '300 ML PET', img: 'assets/soda.jpg.jpeg'
+      },
+      guava: {
+        bg: '#f8d4e3', accent: '#a4164f', label: 'Bestseller • Spicy Twist',
+        title: 'Chilli Guava',
+        desc: 'Drip of guava with a dash of fire—sweet pink guava lifted by a crisp chilli-salt spark.',
+        cal: '53.8 kcal / 100ml', pack: '300 ML PET', img: 'assets/guava.jpg.jpeg'
+      },
+      orange: {
+        bg: '#f8dfc1', accent: '#b84a08', label: 'Party Pick',
+        title: 'Tangy Orange',
+        desc: 'Pop, fizz, chill—zesty citrus orange sparkle crafted for sunny days and lively celebrations.',
+        cal: '29.9 kcal / 100ml', pack: '160 ML / 300 ML', img: 'assets/orange.jpg.jpeg'
+      },
+      shikanji: {
+        bg: '#dceccb', accent: '#2f6b18', label: 'Street Classic',
+        title: 'Shikanji Lime & Salty',
+        desc: 'Spice, zing, refresh—tangy lime balanced with classic Indian saltiness for instant cooling.',
+        cal: '41.5 kcal / 100ml', pack: '160 ML / 300 ML', img: 'assets/shikanji.jpg.jpeg'
+      },
+      jeera: {
+        bg: '#f3e0b2', accent: '#805208', label: 'Post-Meal Digestive',
+        title: 'Frutu Zesty Jeera',
+        desc: 'Roasted cumin sparkle with black salt notes—made to pair with spicy meals and biryani.',
+        cal: '20.8 kcal / 100ml', pack: '160 ML / 300 ML', img: 'assets/jeera.jpg.jpeg'
+      },
+      lemon: {
+        bg: '#d5edd8', accent: '#1d6630', label: 'Zest Mode On',
+        title: 'Lime & Lemon',
+        desc: 'Clean double-citrus fizz that resets your mood from the very first sip.',
+        cal: '29.9 kcal / 100ml', pack: '160 ML / 300 ML', img: 'assets/lemon.png.jpeg'
+      }
+    };
+
+    function setSpot(key, btn) {
+      const s = spots[key];
+      document.documentElement.style.setProperty('--spot-bg', s.bg);
+      document.documentElement.style.setProperty('--spot-accent', s.accent);
+      document.getElementById('spotLabel').textContent = s.label;
+      document.getElementById('spotTitle').textContent = s.title;
+      document.getElementById('spotDesc').textContent = s.desc;
+      document.getElementById('spotCal').textContent = s.cal;
+      document.getElementById('spotPack').textContent = s.pack;
+      const img = document.getElementById('spotImg');
+      img.style.opacity = 0;
+      setTimeout(() => { img.src = s.img; img.style.opacity = 1; }, 160);
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Filter tabs
     function filterItems(cat, btn) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
@@ -1096,6 +1253,21 @@
       });
     }
 
+    // Subtle 3D tilt on desktop cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        if (window.innerWidth < 960) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Modal
     function openModal(t, i, n, p) {
       document.getElementById('mt').textContent = t;
       document.getElementById('mi').textContent = i;
@@ -1104,6 +1276,7 @@
       document.getElementById('mBg').classList.add('open');
     }
 
+    // WhatsApp trade form
     function sendWA(e) {
       e.preventDefault();
       const name = document.getElementById('wName').value;
@@ -1114,11 +1287,9 @@
       window.open(`https://api.whatsapp.com/send?phone=918850792514&text=${msg}`, '_blank');
     }
 
-    // Smooth scroll reveals
+    // Scroll reveals
     const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) en.target.classList.add('visible');
-      });
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>

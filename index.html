@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chill Pill | Pop. Fizz. Chill.</title>
   <meta property="og:title" content="Chill Pill Foods & Beverages | Pop. Fizz. Chill." />
-  <meta property="og:description" content="Crafted sparkling sodas, desi digestives, and bold fruit coolers from Vadodara." />
+  <meta property="og:description" content="Crafted sparkling sodas, desi digestives, bold fruit coolers, and Aqua Chill packaged drinking water from Vadodara." />
   <meta property="og:image" content="assets/banner-orange.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(26px);
@@ -44,7 +43,6 @@
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Top bar */
     .announce {
       background: var(--forest);
       color: #f4efe6;
@@ -55,7 +53,6 @@
       padding: 9px 18px;
     }
 
-    /* Sticky glass header */
     .header {
       position: sticky;
       top: 0;
@@ -74,12 +71,7 @@
       justify-content: space-between;
       gap: 20px;
     }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .logo img {
       width: 42px; height: 42px;
       border-radius: 50%;
@@ -94,11 +86,7 @@
       color: var(--brand);
       letter-spacing: -0.5px;
     }
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
     .nav-links a {
       text-decoration: none;
       color: var(--ink);
@@ -128,7 +116,6 @@
       cursor: pointer;
     }
 
-    /* Drawer */
     .drawer {
       position: fixed;
       inset: 0;
@@ -167,7 +154,6 @@
       border-bottom: 1px solid var(--line);
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -195,12 +181,7 @@
     }
     .btn-light:hover { background: #fff; transform: translateY(-2px); }
 
-    /* Hero */
-    .hero-wrap {
-      max-width: 1320px;
-      margin: 20px auto 0;
-      padding: 0 28px;
-    }
+    .hero-wrap { max-width: 1320px; margin: 20px auto 0; padding: 0 28px; }
     .hero-card {
       position: relative;
       border-radius: 36px;
@@ -219,11 +200,7 @@
       transition: opacity 0.7s ease;
     }
     .hslide.active { opacity: 1; pointer-events: auto; }
-    .hslide video, .hslide img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .hslide video, .hslide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -233,13 +210,7 @@
       z-index: 2;
       pointer-events: none;
     }
-    .hero-overlay {
-      position: relative;
-      z-index: 3;
-      padding: 58px 56px;
-      max-width: 600px;
-      color: #fff;
-    }
+    .hero-overlay { position: relative; z-index: 3; padding: 58px 56px; max-width: 600px; color: #fff; }
     .hero-pill {
       display: inline-flex;
       align-items: center;
@@ -263,17 +234,8 @@
       letter-spacing: -1px;
       margin-bottom: 16px;
     }
-    .hero-overlay h1 em {
-      font-style: italic;
-      color: #ffd166;
-      font-weight: 600;
-    }
-    .hero-overlay p {
-      font-size: 1.02rem;
-      line-height: 1.6;
-      color: rgba(255, 248, 240, 0.92);
-      margin-bottom: 28px;
-    }
+    .hero-overlay h1 em { font-style: italic; color: #ffd166; font-weight: 600; }
+    .hero-overlay p { font-size: 1.02rem; line-height: 1.6; color: rgba(255, 248, 240, 0.92); margin-bottom: 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-media-bar {
       position: absolute;
@@ -306,7 +268,6 @@
     }
     .dot.active { width: 26px; background: #fff; }
 
-    /* Marquee */
     .marquee {
       margin-top: 30px;
       padding: 16px 0;
@@ -328,12 +289,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Interactive Flavor Spotlight (Color-Morphing) */
-    .spotlight-wrap {
-      max-width: 1320px;
-      margin: 76px auto 0;
-      padding: 0 28px;
-    }
+    .spotlight-wrap { max-width: 1320px; margin: 76px auto 0; padding: 0 28px; }
     .spotlight {
       background: var(--spot-bg);
       border-radius: 36px;
@@ -355,38 +311,11 @@
       color: var(--spot-accent);
       margin-bottom: 12px;
     }
-    .spotlight h2 {
-      font-family: var(--serif);
-      font-size: clamp(2.2rem, 3.8vw, 3.3rem);
-      line-height: 1.06;
-      margin-bottom: 14px;
-    }
-    .spotlight p {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--ink-muted);
-      max-width: 480px;
-      margin-bottom: 22px;
-    }
-    .spot-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-    .spot-pill {
-      background: rgba(255, 255, 255, 0.8);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .spot-switch {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .spotlight h2 { font-family: var(--serif); font-size: clamp(2.2rem, 3.8vw, 3.3rem); line-height: 1.06; margin-bottom: 14px; }
+    .spotlight p { font-size: 1rem; line-height: 1.65; color: var(--ink-muted); max-width: 480px; margin-bottom: 22px; }
+    .spot-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .spot-pill { background: rgba(255, 255, 255, 0.8); padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+    .spot-switch { display: flex; flex-wrap: wrap; gap: 10px; }
     .sw-btn {
       background: rgba(255, 255, 255, 0.78);
       border: 2px solid transparent;
@@ -397,17 +326,8 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .sw-btn.active, .sw-btn:hover {
-      background: #fff;
-      border-color: var(--ink);
-      transform: translateY(-2px);
-    }
-    .spot-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 360px;
-    }
+    .sw-btn.active, .sw-btn:hover { background: #fff; border-color: var(--ink); transform: translateY(-2px); }
+    .spot-visual { display: flex; justify-content: center; align-items: center; min-height: 360px; }
     .spot-visual img {
       max-height: 360px;
       width: auto;
@@ -417,34 +337,12 @@
     }
     .spot-visual img:hover { transform: scale(1.04) rotate(-2deg); }
 
-    /* Section */
-    .section {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 88px 28px;
-    }
-    .sec-head {
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 38px;
-    }
-    .sec-head h2 {
-      font-family: var(--serif);
-      font-size: clamp(2.1rem, 3.6vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.6px;
-      margin-bottom: 10px;
-    }
+    .section { max-width: 1320px; margin: 0 auto; padding: 88px 28px; }
+    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 38px; }
+    .sec-head h2 { font-family: var(--serif); font-size: clamp(2.1rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -0.6px; margin-bottom: 10px; }
     .sec-head p { color: var(--ink-muted); font-size: 1rem; line-height: 1.6; }
 
-    /* Filter tabs */
-    .tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 42px;
-    }
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 42px; }
     .tab {
       background: #fff;
       color: var(--ink-muted);
@@ -456,19 +354,9 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .tab.active, .tab:hover {
-      background: var(--forest);
-      color: #fff;
-      border-color: var(--forest);
-    }
+    .tab.active, .tab:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
 
-    /* 3D Tilt Flavor grid */
-    .flavor-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      perspective: 1200px;
-    }
+    .flavor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; perspective: 1200px; }
     .f-card {
       background: #fff;
       border-radius: 28px;
@@ -519,13 +407,9 @@
     .p-shikanji { background: radial-gradient(circle at 50% 35%, #f7fbf2, #dceccb); }
     .p-jeera { background: radial-gradient(circle at 50% 35%, #fefaf0, #f3e0b2); }
     .p-lemon { background: radial-gradient(circle at 50% 35%, #f4fcf5, #d5edd8); }
+    .p-water { background: radial-gradient(circle at 50% 35%, #f2f9ff, #cfe6f7); }
 
-    .f-body {
-      padding: 24px 26px 26px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
+    .f-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
     .veg {
       display: inline-flex;
       align-items: center;
@@ -543,24 +427,9 @@
       justify-content: center;
       border-radius: 2px;
     }
-    .veg i::after {
-      content: '';
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: #15803d;
-    }
-    .f-body h3 {
-      font-family: var(--serif);
-      font-size: 1.48rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .f-body p {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
-    }
+    .veg i::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #15803d; }
+    .f-body h3 { font-family: var(--serif); font-size: 1.48rem; font-weight: 700; margin-bottom: 6px; }
+    .f-body p { font-size: 0.9rem; line-height: 1.55; color: var(--ink-muted); margin-bottom: 18px; }
     .f-foot {
       margin-top: auto;
       padding-top: 14px;
@@ -570,49 +439,15 @@
       align-items: center;
     }
     .f-size { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); }
-    .f-link {
-      background: none;
-      border: none;
-      color: var(--forest);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
+    .f-link { background: none; border: none; color: var(--forest); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
     .f-link:hover { color: var(--brand); }
 
-    /* Stats strip */
-    .stats-strip {
-      background: var(--bg-warm);
-      padding: 64px 28px;
-    }
-    .stats-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      text-align: center;
-    }
-    .stat strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: clamp(2.1rem, 3.5vw, 3rem);
-      color: var(--forest);
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .stat span {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
+    .stats-strip { background: var(--bg-warm); padding: 64px 28px; }
+    .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+    .stat strong { display: block; font-family: var(--serif); font-size: clamp(2.1rem, 3.5vw, 3rem); color: var(--forest); line-height: 1.1; margin-bottom: 6px; }
+    .stat span { font-size: 0.86rem; font-weight: 600; color: var(--ink-muted); }
 
-    /* Pairings */
-    .pair-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+    .pair-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .pair-card {
       background: #fff;
       border-radius: 26px;
@@ -623,63 +458,18 @@
       border: 1px solid var(--line);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .pair-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 38px rgba(35, 24, 20, 0.08);
-    }
-    .pair-card img {
-      width: 68px; height: 96px;
-      object-fit: cover;
-      border-radius: 12px;
-      flex-shrink: 0;
-    }
-    .pair-card small {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--forest);
-      margin-bottom: 4px;
-    }
+    .pair-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px rgba(35, 24, 20, 0.08); }
+    .pair-card img { width: 68px; height: 96px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+    .pair-card small { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--forest); margin-bottom: 4px; }
     .pair-card h4 { font-family: var(--serif); font-size: 1.22rem; margin-bottom: 6px; }
     .pair-card p { font-size: 0.85rem; line-height: 1.5; color: var(--ink-muted); }
 
-    /* Trade */
-    .trade-band {
-      background: var(--bg-warm);
-      padding: 88px 28px;
-    }
-    .trade-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 54px;
-      align-items: center;
-    }
-    .trade-grid h2 {
-      font-family: var(--serif);
-      font-size: clamp(2.1rem, 3.4vw, 2.85rem);
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
+    .trade-band { background: var(--bg-warm); padding: 88px 28px; }
+    .trade-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
+    .trade-grid h2 { font-family: var(--serif); font-size: clamp(2.1rem, 3.4vw, 2.85rem); line-height: 1.1; margin-bottom: 14px; }
     .trade-grid p { color: var(--ink-muted); line-height: 1.65; margin-bottom: 22px; }
-    .trade-points {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-    .form-card {
-      background: #fff;
-      border-radius: 28px;
-      padding: 36px;
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 52px rgba(35, 24, 20, 0.07);
-    }
+    .trade-points { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 0.94rem; font-weight: 600; }
+    .form-card { background: #fff; border-radius: 28px; padding: 36px; border: 1px solid var(--line); box-shadow: 0 24px 52px rgba(35, 24, 20, 0.07); }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .field label { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); }
     .field input, .field select {
@@ -692,12 +482,7 @@
     }
     .field input:focus, .field select:focus { outline: none; border-color: var(--forest); }
 
-    /* Footer */
-    footer {
-      background: var(--forest);
-      color: #e9e4da;
-      padding: 62px 28px 30px;
-    }
+    footer { background: var(--forest); color: #e9e4da; padding: 62px 28px 30px; }
     .foot-grid {
       max-width: 1320px;
       margin: 0 auto;
@@ -708,25 +493,10 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .foot-grid h4 { font-family: var(--serif); color: #fff; margin-bottom: 14px; font-size: 1.06rem; }
-    .foot-grid a {
-      display: block;
-      color: #e9e4da;
-      text-decoration: none;
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-      opacity: 0.86;
-    }
+    .foot-grid a { display: block; color: #e9e4da; text-decoration: none; font-size: 0.88rem; margin-bottom: 8px; opacity: 0.86; }
     .foot-grid a:hover { opacity: 1; }
-    .foot-bottom {
-      max-width: 1320px;
-      margin: 22px auto 0;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      opacity: 0.78;
-    }
+    .foot-bottom { max-width: 1320px; margin: 22px auto 0; display: flex; justify-content: space-between; font-size: 0.8rem; opacity: 0.78; }
 
-    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -758,18 +528,10 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .s-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.88rem;
-    }
+    .s-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
     .s-row span:first-child { color: var(--ink-muted); font-weight: 600; flex-shrink: 0; }
     .s-row span:last-child { font-weight: 700; text-align: right; }
 
-    /* WhatsApp Float */
     .wa {
       position: fixed;
       bottom: 24px; right: 24px;
@@ -792,33 +554,13 @@
       .hamburger { display: inline-flex; align-items: center; justify-content: center; }
 
       .hero-wrap { padding: 0 16px; margin-top: 14px; }
-      .hero-card {
-        display: flex;
-        flex-direction: column;
-        min-height: auto;
-        border-radius: 26px;
-        background: #1b120f;
-      }
-      .hero-card .hslide {
-        position: relative;
-        opacity: 1;
-        display: none;
-        aspect-ratio: 16 / 10;
-        width: 100%;
-      }
+      .hero-card { display: flex; flex-direction: column; min-height: auto; border-radius: 26px; background: #1b120f; }
+      .hero-card .hslide { position: relative; opacity: 1; display: none; aspect-ratio: 16 / 10; width: 100%; }
       .hero-card .hslide.active { display: block; }
       .hero-scrim { display: none; }
 
-      .hero-media-bar {
-        position: static;
-        padding: 14px 18px 0;
-        justify-content: space-between;
-        width: 100%;
-      }
-      .hero-overlay {
-        padding: 18px 22px 28px;
-        max-width: 100%;
-      }
+      .hero-media-bar { position: static; padding: 14px 18px 0; justify-content: space-between; width: 100%; }
+      .hero-overlay { padding: 18px 22px 28px; max-width: 100%; }
       .hero-overlay h1 { font-size: 2.25rem; }
       .hero-actions { flex-direction: column; }
       .hero-actions .btn { width: 100%; }
@@ -850,7 +592,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="#spotlight">Spotlight</a></li>
-        <li><a href="#flavors">Flavors</a></li>
+        <li><a href="#flavors">Portfolio</a></li>
         <li><a href="#pairings">Pairings</a></li>
         <li><a href="#trade">Dealership</a></li>
       </ul>
@@ -861,12 +603,11 @@
     </nav>
   </header>
 
-  <!-- Mobile Drawer -->
   <div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') this.classList.remove('open')">
     <div class="drawer-panel">
       <button class="drawer-close" onclick="document.getElementById('drawer').classList.remove('open')">✕</button>
       <a href="#spotlight" onclick="document.getElementById('drawer').classList.remove('open')">Spotlight</a>
-      <a href="#flavors" onclick="document.getElementById('drawer').classList.remove('open')">Flavors</a>
+      <a href="#flavors" onclick="document.getElementById('drawer').classList.remove('open')">Portfolio</a>
       <a href="#pairings" onclick="document.getElementById('drawer').classList.remove('open')">Pairings</a>
       <a href="#trade" onclick="document.getElementById('drawer').classList.remove('open')">Dealership</a>
       <a href="tel:+918850792514">+91 8850792514</a>
@@ -874,7 +615,6 @@
   </div>
 
   <main id="top">
-    <!-- Full-Bleed Rounded Hero Stage -->
     <section class="hero-wrap">
       <div class="hero-card">
         <div class="hslide active" id="hs-0">
@@ -902,25 +642,25 @@
         <div class="hero-overlay">
           <div class="hero-pill">Vadodara, Gujarat • 100% Veg</div>
           <h1>A New Kind of <em>Refreshing</em> Fizz.</h1>
-          <p>Crisp Club Soda, spicy Chilli Guava, roasted Frutu Jeera, and street-style Shikanji—crafted for bold Indian taste.</p>
+          <p>Crisp Club Soda, spicy Chilli Guava, roasted Frutu Jeera, street-style Shikanji, and Aqua Chill packaged drinking water.</p>
           <div class="hero-actions">
-            <a href="#flavors" class="btn btn-dark">Explore Flavors</a>
+            <a href="#flavors" class="btn btn-dark">Explore Portfolio</a>
             <a href="#trade" class="btn btn-light">Wholesale Rates</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Marquee -->
     <div class="marquee">
       <div class="marquee-track">
+        <span>Aqua Chill Water</span><span>✦</span>
         <span>Chill Club Soda</span><span>✦</span>
         <span>Chilli Guava</span><span>✦</span>
         <span>Tangy Orange</span><span>✦</span>
         <span>Shikanji Lime & Salty</span><span>✦</span>
         <span>Frutu Zesty Jeera</span><span>✦</span>
         <span>Lime & Lemon</span><span>✦</span>
-        <span>160 ml & 300 ml PET</span><span>✦</span>
+        <span>Aqua Chill Water</span><span>✦</span>
         <span>Chill Club Soda</span><span>✦</span>
         <span>Chilli Guava</span><span>✦</span>
         <span>Tangy Orange</span><span>✦</span>
@@ -930,7 +670,6 @@
       </div>
     </div>
 
-    <!-- Interactive Flavor Spotlight (Color-Morphing) -->
     <section id="spotlight" class="spotlight-wrap reveal">
       <div class="spotlight" id="spotlightBox">
         <div>
@@ -949,6 +688,7 @@
             <button class="sw-btn" onclick="setSpot('shikanji', this)">Shikanji</button>
             <button class="sw-btn" onclick="setSpot('jeera', this)">Frutu Jeera</button>
             <button class="sw-btn" onclick="setSpot('lemon', this)">Lime & Lemon</button>
+            <button class="sw-btn" onclick="setSpot('water', this)">Aqua Chill Water</button>
           </div>
         </div>
         <div class="spot-visual">
@@ -957,21 +697,37 @@
       </div>
     </section>
 
-    <!-- Flavors Grid -->
     <section id="flavors" class="section reveal">
       <div class="sec-head">
         <h2>Meet The Lineup</h2>
-        <p>Filter by style and tap any bottle to inspect its real label ingredients, nutrition values, and pack details.</p>
+        <p>Filter by category and tap any bottle to inspect its label ingredients, nutrition values, and pack details.</p>
       </div>
 
       <div class="tabs">
-        <button class="tab active" onclick="filterItems('all', this)">All Flavors</button>
+        <button class="tab active" onclick="filterItems('all', this)">All Products (7)</button>
+        <button class="tab" onclick="filterItems('water', this)">Packaged Water</button>
         <button class="tab" onclick="filterItems('sparkling', this)">Sparkling & Citrus</button>
         <button class="tab" onclick="filterItems('fruit', this)">Fruit & Spicy</button>
         <button class="tab" onclick="filterItems('desi', this)">Desi Digestives</button>
       </div>
 
       <div class="flavor-grid">
+        <article class="f-card tilt-card" data-cat="water">
+          <div class="f-img p-water">
+            <span class="f-badge">Hydration</span>
+            <img src="assets/aqua-chill.jpg" alt="Aqua Chill Packaged Drinking Water">
+          </div>
+          <div class="f-body">
+            <div class="veg"><i></i> 100% Vegetarian</div>
+            <h3>Aqua Chill Water</h3>
+            <p>Packaged drinking water bottled for crisp everyday hydration, hospitality, and events.</p>
+            <div class="f-foot">
+              <span class="f-size">PET Bottles</span>
+              <button class="f-link" onclick="openModal('Aqua Chill Packaged Drinking Water','Purified Packaged Drinking Water','0 kcal • 0g Sugar • 0g Fat','PET Bottles (Confirm batch/EAN on label)','Store cool away from sunlight')">Label Specs →</button>
+            </div>
+          </div>
+        </article>
+
         <article class="f-card tilt-card" data-cat="sparkling">
           <div class="f-img p-soda">
             <span class="f-badge">Zero Sugar</span>
@@ -983,7 +739,7 @@
             <p>Purified water with crisp carbonation, zero sugar, and zero fat.</p>
             <div class="f-foot">
               <span class="f-size">300 ML PET</span>
-              <button class="f-link" onclick="openModal('Chill Club Soda','Purified Water, Carbon Dioxide','0 kcal • 0g Sugar • 0g Fat','300 ML PET (EAN: 8908026853247)')">Label Specs →</button>
+              <button class="f-link" onclick="openModal('Chill Club Soda','Purified Water, Carbon Dioxide','0 kcal • 0g Sugar • 0g Fat','300 ML PET (EAN: 8908026853247)','6 Months from MFG')">Label Specs →</button>
             </div>
           </div>
         </article>
@@ -999,7 +755,7 @@
             <p>Sweet pink guava lifted with a crisp chilli-salt spark.</p>
             <div class="f-foot">
               <span class="f-size">300 ML PET</span>
-              <button class="f-link" onclick="openModal('Chilli Guava','Water, Sugar, Common Salt, INS 330, INS 414, INS 445, Flavouring, INS 211, INS 102 & 133, Chilli Powder, Sweeteners, Maltodextrin','53.8 kcal • 13.5g Carbs • 13.3g Sugar','300 ML PET (EAN: 8908026853247)')">Label Specs →</button>
+              <button class="f-link" onclick="openModal('Chilli Guava','Water, Sugar, Common Salt, INS 330, INS 414, INS 445, Flavouring, INS 211, INS 102 & 133, Chilli Powder, Sweeteners, Maltodextrin','53.8 kcal • 13.5g Carbs • 13.3g Sugar','300 ML PET (EAN: 8908026853247)','6 Months from MFG')">Label Specs →</button>
             </div>
           </div>
         </article>
@@ -1015,7 +771,7 @@
             <p>Bright, zesty citrus orange fizz made for sunny days and gatherings.</p>
             <div class="f-foot">
               <span class="f-size">160 ML / 300 ML</span>
-              <button class="f-link" onclick="openModal('Tangy Orange','Carbonated Water, Sugar, INS 330, INS 445, INS 414, Sweeteners (960, 968, 951), Maltodextrin, Flavouring, INS 211, INS 110','29.9 kcal • 7.46g Carbs • 6.82g Sugar','160 ML / 300 ML PET')">Label Specs →</button>
+              <button class="f-link" onclick="openModal('Tangy Orange','Carbonated Water, Sugar, INS 330, INS 445, INS 414, Sweeteners (960, 968, 951), Maltodextrin, Flavouring, INS 211, INS 110','29.9 kcal • 7.46g Carbs • 6.82g Sugar','160 ML / 300 ML PET','6 Months from MFG')">Label Specs →</button>
             </div>
           </div>
         </article>
@@ -1031,7 +787,7 @@
             <p>Tangy lime balanced with classic Indian saltiness for instant cooling.</p>
             <div class="f-foot">
               <span class="f-size">160 ML / 300 ML</span>
-              <button class="f-link" onclick="openModal('Shikanji Lime & Salty','Carbonated Water, Sugar, Common Salt, INS 330, INS 445, INS 414, Flavouring Substances, INS 211','41.5 kcal • 10.39g Carbs • 9.13g Sugar','160 ML / 300 ML PET')">Label Specs →</button>
+              <button class="f-link" onclick="openModal('Shikanji Lime & Salty','Carbonated Water, Sugar, Common Salt, INS 330, INS 445, INS 414, Flavouring Substances, INS 211','41.5 kcal • 10.39g Carbs • 9.13g Sugar','160 ML / 300 ML PET','6 Months from MFG')">Label Specs →</button>
             </div>
           </div>
         </article>
@@ -1047,7 +803,7 @@
             <p>Roasted cumin sparkle with black salt notes—great after meals.</p>
             <div class="f-foot">
               <span class="f-size">160 ML / 300 ML</span>
-              <button class="f-link" onclick="openModal('Frutu Fizzy Jeera Soda','Carbonated Water, Sugar, Common Salt, INS 330, Sweeteners (960, 968, 955), Maltodextrin, Flavouring, INS 211, INS 150d, Black Salt, Colours','20.8 kcal • 5.21g Carbs • 4.88g Sugar','160 ML / 300 ML PET')">Label Specs →</button>
+              <button class="f-link" onclick="openModal('Frutu Fizzy Jeera Soda','Carbonated Water, Sugar, Common Salt, INS 330, Sweeteners (960, 968, 955), Maltodextrin, Flavouring, INS 211, INS 150d, Black Salt, Colours','20.8 kcal • 5.21g Carbs • 4.88g Sugar','160 ML / 300 ML PET','6 Months from MFG')">Label Specs →</button>
             </div>
           </div>
         </article>
@@ -1063,30 +819,36 @@
             <p>Clean double-citrus fizz that resets your mood from the first sip.</p>
             <div class="f-foot">
               <span class="f-size">160 ML / 300 ML</span>
-              <button class="f-link" onclick="openModal('Lime & Lemon','Carbonated Water, Sugar, Common Salt, INS 330, INS 445, INS 414, Sweeteners (960, 968, 955), Maltodextrin, Flavouring, INS 211','29.9 kcal • 7.46g Carbs • 6.82g Sugar','160 ML / 300 ML PET')">Label Specs →</button>
+              <button class="f-link" onclick="openModal('Lime & Lemon','Carbonated Water, Sugar, Common Salt, INS 330, INS 445, INS 414, Sweeteners (960, 968, 955), Maltodextrin, Flavouring, INS 211','29.9 kcal • 7.46g Carbs • 6.82g Sugar','160 ML / 300 ML PET','6 Months from MFG')">Label Specs →</button>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Stats Strip -->
     <div class="stats-strip reveal">
       <div class="stats-inner">
-        <div class="stat"><strong>6</strong><span>Signature Flavors</span></div>
+        <div class="stat"><strong>7</strong><span>Portfolio SKUs</span></div>
         <div class="stat"><strong>4°C</strong><span>Ideal Serve Temp</span></div>
-        <div class="stat"><strong>6 Mo</strong><span>Best Before Shelf Life</span></div>
+        <div class="stat"><strong>6 Mo</strong><span>Beverage Shelf Life</span></div>
         <div class="stat"><strong>100%</strong><span>FSSAI Veg Certified</span></div>
       </div>
     </div>
 
-    <!-- Pairings -->
     <section id="pairings" class="section reveal">
       <div class="sec-head">
         <h2>Best Ways to Pour</h2>
-        <p>Simple 2-minute serves built around our everyday lineup.</p>
+        <p>Simple serves and hydration staples across the full portfolio.</p>
       </div>
       <div class="pair-grid">
+        <div class="pair-card">
+          <img src="assets/aqua-chill.jpg" alt="Aqua Chill Water">
+          <div>
+            <small>Table & Events</small>
+            <h4>Aqua Chill Hydration</h4>
+            <p>Crisp packaged drinking water for banquets, offices, and retail coolers.</p>
+          </div>
+        </div>
         <div class="pair-card">
           <img src="assets/jeera.jpg.jpeg" alt="Frutu Jeera">
           <div>
@@ -1103,18 +865,9 @@
             <p>Serve in a glass rimmed with rock salt and red chilli powder over ice.</p>
           </div>
         </div>
-        <div class="pair-card">
-          <img src="assets/shikanji.jpg.jpeg" alt="Shikanji">
-          <div>
-            <small>Summer Chaat</small>
-            <h4>Shikanji Spritzer</h4>
-            <p>Top half Shikanji Lime & Salty with Chill Club Soda and ginger.</p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Trade -->
     <section id="trade" class="trade-band reveal">
       <div class="trade-grid">
         <div>
@@ -1122,7 +875,7 @@
           <p>Partner with Chill Pill Foods & Beverages for distribution, retail stock, or event orders. Send your details to receive wholesale pricing directly on WhatsApp.</p>
           <ul class="trade-points">
             <li>• Direct dispatch from Vadodara, Gujarat</li>
-            <li>• Fast-moving 160 ml & 300 ml PET bottles</li>
+            <li>• Carbonated sodas + Aqua Chill packaged water</li>
             <li>• Support for retailers, stockists & caterers</li>
           </ul>
         </div>
@@ -1143,7 +896,8 @@
             <div class="field">
               <label>Interest</label>
               <select id="wInterest">
-                <option>All 6 Flavors (Full Portfolio)</option>
+                <option>Full Portfolio (Sodas + Aqua Chill Water)</option>
+                <option>Aqua Chill Packaged Drinking Water</option>
                 <option>Desi Coolers (Jeera & Shikanji)</option>
                 <option>Fruit & Spicy (Chilli Guava & Orange)</option>
                 <option>Club Soda & Lime Lemon</option>
@@ -1166,7 +920,8 @@
         </p>
       </div>
       <div>
-        <h4>Flavors</h4>
+        <h4>Portfolio</h4>
+        <a href="#flavors">Aqua Chill Water</a>
         <a href="#flavors">Chill Club Soda</a>
         <a href="#flavors">Chilli Guava</a>
         <a href="#flavors">Tangy Orange</a>
@@ -1188,22 +943,20 @@
     </div>
   </footer>
 
-  <!-- Modal -->
   <div class="modal-bg" id="mBg" onclick="if(event.target.id==='mBg') this.classList.remove('open')">
     <div class="modal">
       <button class="modal-x" onclick="document.getElementById('mBg').classList.remove('open')">✕</button>
-      <h3 id="mt" style="font-family:var(--serif); font-size:1.6rem; margin-bottom:14px;">Flavor</h3>
+      <h3 id="mt" style="font-family:var(--serif); font-size:1.6rem; margin-bottom:14px;">Product</h3>
       <div class="s-row"><span>Ingredients</span><span id="mi">-</span></div>
       <div class="s-row"><span>Nutrition (per 100ml)</span><span id="mn">-</span></div>
       <div class="s-row"><span>Pack / EAN</span><span id="mp">-</span></div>
-      <div class="s-row"><span>Shelf Life</span><span>6 Months from MFG</span></div>
+      <div class="s-row"><span>Shelf Life</span><span id="ms">6 Months from MFG</span></div>
       <div class="s-row"><span>FSSAI License</span><span>10726024000020</span></div>
       <a href="#trade" class="btn btn-dark" style="width:100%; margin-top:20px;" onclick="document.getElementById('mBg').classList.remove('open')">Request Wholesale Rates</a>
     </div>
   </div>
 
   <script>
-    // Hero Carousel
     let idx = 0;
     function showSlide(n) {
       idx = n;
@@ -1223,7 +976,6 @@
       b.textContent = v.muted ? '🔇 Unmute TVC' : '🔊 Mute TVC';
     }
 
-    // Color-Morphing Spotlight Data
     const spots = {
       soda: {
         bg: '#dff1fb', accent: '#0b5d8a', label: 'Zero Sugar Classic',
@@ -1260,6 +1012,12 @@
         title: 'Lime & Lemon',
         desc: 'Clean double-citrus fizz that resets your mood from the very first sip.',
         cal: '29.9 kcal / 100ml', pack: '160 ML / 300 ML', img: 'assets/lemon.png.jpeg'
+      },
+      water: {
+        bg: '#cfe6f7', accent: '#0c4a6e', label: 'Packaged Drinking Water',
+        title: 'Aqua Chill Water',
+        desc: 'Clean, everyday hydration bottled for events, hospitality, offices, and retail racks.',
+        cal: '0 kcal / 100ml', pack: 'PET Bottles', img: 'assets/aqua-chill.jpg'
       }
     };
 
@@ -1279,7 +1037,6 @@
       btn.classList.add('active');
     }
 
-    // Filter tabs
     function filterItems(cat, btn) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
@@ -1288,7 +1045,6 @@
       });
     }
 
-    // Subtle 3D tilt on desktop cards
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         if (window.innerWidth < 960) return;
@@ -1300,16 +1056,15 @@
       card.addEventListener('mouseleave', () => { card.style.transform = ''; });
     });
 
-    // Modal
-    function openModal(t, i, n, p) {
+    function openModal(t, i, n, p, s = '6 Months from MFG') {
       document.getElementById('mt').textContent = t;
       document.getElementById('mi').textContent = i;
       document.getElementById('mn').textContent = n;
       document.getElementById('mp').textContent = p;
+      document.getElementById('ms').textContent = s;
       document.getElementById('mBg').classList.add('open');
     }
 
-    // WhatsApp trade form
     function sendWA(e) {
       e.preventDefault();
       const name = document.getElementById('wName').value;
@@ -1320,7 +1075,6 @@
       window.open(`https://api.whatsapp.com/send?phone=918850792514&text=${msg}`, '_blank');
     }
 
-    // Scroll reveals
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
     }, { threshold: 0.12 });

@@ -331,11 +331,14 @@
     .spot-visual img {
       max-height: 360px;
       width: auto;
+      background: transparent;
       border-radius: 0;
       box-shadow: none;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 24px rgba(35, 24, 20, 0.2));
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
-    .spot-visual img:hover { transform: scale(1.04) rotate(-2deg); }
+    .spot-visual img:hover { transform: scale(1.05) rotate(-2deg); }
 
     .section { max-width: 1320px; margin: 0 auto; padding: 88px 28px; }
     .sec-head { text-align: center; max-width: 620px; margin: 0 auto 38px; }
@@ -369,13 +372,43 @@
     }
     .f-card:hover { box-shadow: 0 28px 54px rgba(35, 24, 20, 0.11); }
     .f-img {
-      height: 300px;
-      padding: 24px;
+      height: 310px;
+      padding: 20px 24px 28px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       position: relative;
       overflow: hidden;
+    }
+    .f-img::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, transparent 72%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .f-img::after {
+      content: "";
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42%;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(35, 24, 20, 0.28) 0%, transparent 74%);
+      filter: blur(5px);
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .f-card:hover .f-img::after {
+      transform: translateX(-50%) scale(1.12);
+      opacity: 0.85;
     }
     .f-badge {
       position: absolute;
@@ -392,14 +425,34 @@
     }
     .f-img img {
       height: 100%;
+      max-height: 264px;
       width: auto;
       max-width: 100%;
-      object-fit: cover;
+      background: transparent;
+      object-fit: contain;
       border-radius: 0;
       box-shadow: none;
-      transition: transform 0.4s ease;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 14px 16px rgba(35, 24, 20, 0.16));
+      transition: transform 0.4s ease, filter 0.4s ease;
     }
-    .f-card:hover .f-img img { transform: translateZ(20px) scale(1.05); }
+    .f-card:hover .f-img img {
+      transform: translateZ(20px) translateY(-4px) scale(1.05);
+      filter: drop-shadow(0 20px 22px rgba(35, 24, 20, 0.22));
+    }
+
+    .f-card[data-cat="water"] .f-img img {
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      filter: drop-shadow(0 18px 18px rgba(11, 93, 138, 0.22));
+    }
+    .f-card[data-cat="water"] .f-img::after {
+      width: 34%;
+      height: 16px;
+      background: radial-gradient(ellipse at center, rgba(11, 93, 138, 0.34) 0%, transparent 72%);
+      filter: blur(4px);
+    }
 
     .p-soda { background: radial-gradient(circle at 50% 35%, #f5fbff, #d9eefb); }
     .p-guava { background: radial-gradient(circle at 50% 35%, #fff5f8, #f8d4e3); }
@@ -459,7 +512,7 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .pair-card:hover { transform: translateY(-5px); box-shadow: 0 20px 38px rgba(35, 24, 20, 0.08); }
-    .pair-card img { width: 68px; height: 96px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+    .pair-card img { width: 68px; height: 96px; object-fit: contain; background: transparent; border-radius: 0; flex-shrink: 0; }
     .pair-card small { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--forest); margin-bottom: 4px; }
     .pair-card h4 { font-family: var(--serif); font-size: 1.22rem; margin-bottom: 6px; }
     .pair-card p { font-size: 0.85rem; line-height: 1.5; color: var(--ink-muted); }
@@ -575,20 +628,6 @@
       .foot-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
-<style id="frameless-bottles">
-  .f-img { padding: 18px; }
-  .f-img img, .spot-visual img {
-    background: transparent !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    object-fit: contain !important;
-    filter: drop-shadow(0 18px 22px rgba(35, 24, 20, 0.18));
-  }
-  .f-card:hover .f-img img {
-    transform: translateZ(20px) scale(1.06);
-    filter: drop-shadow(0 24px 28px rgba(35, 24, 20, 0.24));
-  }
-</style>
 </head>
 <body>
 
